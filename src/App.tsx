@@ -143,19 +143,22 @@ export default function App() {
             <div className="space-y-2.5 h-48 overflow-hidden flex flex-col justify-end relative">
               <div className="absolute inset-0 bg-gradient-to-t from-transparent to-slate-900/90 z-10 pointer-events-none h-10" />
               <AnimatePresence>
-                {terminalLines.map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20, filter: 'blur(5px)' }}
-                    animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                    className="flex gap-3"
-                  >
-                    <span className="text-slate-600 select-none">{`>_`}</span>
-                    <span className={line.includes('[SYS]') ? 'text-cyan-200' : line.includes('[AI]') ? 'text-indigo-300' : 'text-blue-300'}>
-                      {line}
-                    </span>
-                  </motion.div>
-                ))}
+                {terminalLines.map((line, i) => {
+                  if (!line) return null;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -20, filter: 'blur(5px)' }}
+                      animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                      className="flex gap-3"
+                    >
+                      <span className="text-slate-600 select-none">{`>_`}</span>
+                      <span className={line.includes('[SYS]') ? 'text-cyan-200' : line.includes('[AI]') ? 'text-indigo-300' : 'text-blue-300'}>
+                        {line}
+                      </span>
+                    </motion.div>
+                  );
+                })}
                 {terminalLines.length >= 8 && (
                   <motion.div animate={{ opacity: [0, 1, 0] }} transition={{ repeat: Infinity, duration: 1 }} className="flex gap-3 mt-2">
                     <span className="text-cyan-400">█</span>
