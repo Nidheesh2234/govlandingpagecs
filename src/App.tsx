@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Terminal, Shield, Cpu, Network, TrendingUp, ChevronRight, Lock, CheckCircle2, Zap, Activity, Database, Server, Globe2 } from 'lucide-react';
+import { Terminal, Shield, Cpu, Network, TrendingUp, ChevronRight, Lock, CheckCircle2, Zap, Activity, Database, Server, Globe2, Phone, Mail, Twitter } from 'lucide-react';
 
 const LiquidGlassPanel = ({ children, className = '', glow = 'cyan' }: { children: React.ReactNode, className?: string, glow?: 'cyan' | 'blue' | 'indigo' | 'purple' }) => {
   const glowColors = {
@@ -360,6 +360,52 @@ export default function App() {
                 Access Ministry Walled Garden
               </span>
             </motion.button>
+          </div>
+        </SectionReveal>
+      </section>
+
+      {/* SECTION 6: Contact & Connectivity */}
+      <section className="py-24 px-6 md:px-12 relative z-10 border-t border-white/5 bg-[#020617]">
+        <SectionReveal className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">Direct Connectivity.</h2>
+            <p className="text-xl text-slate-400 max-w-2xl mx-auto">Establish direct communication with the core operating team.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <LiquidGlassPanel glow="cyan" className="p-8 flex flex-col items-center text-center">
+              <div className="w-14 h-14 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6">
+                <Phone className="w-6 h-6 text-cyan-400" />
+              </div>
+              <span className="text-cyan-400 text-xs font-bold tracking-widest uppercase mb-2 block">Primary Line</span>
+              <a href="tel:8374049737" className="text-xl font-bold text-white hover:text-cyan-300 transition-colors">8374049737</a>
+            </LiquidGlassPanel>
+
+            <LiquidGlassPanel glow="blue" className="p-8 flex flex-col items-center text-center">
+              <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6">
+                <Phone className="w-6 h-6 text-blue-400" />
+              </div>
+              <span className="text-blue-400 text-xs font-bold tracking-widest uppercase mb-2 block">Secondary Line</span>
+              <a href="tel:9063575708" className="text-xl font-bold text-white hover:text-blue-300 transition-colors">9063575708</a>
+            </LiquidGlassPanel>
+
+            <LiquidGlassPanel glow="indigo" className="p-8 flex flex-col items-center text-center">
+              <div className="w-14 h-14 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6">
+                <Mail className="w-6 h-6 text-indigo-400" />
+              </div>
+              <span className="text-indigo-400 text-xs font-bold tracking-widest uppercase mb-2 block">Email Address</span>
+              <a href="mailto:collabsphere" className="text-xl font-bold text-white hover:text-indigo-300 transition-colors">collabsphere</a>
+            </LiquidGlassPanel>
+
+            <LiquidGlassPanel glow="purple" className="p-8 flex flex-col items-center text-center group cursor-pointer" onClick={() => window.open('https://x.com/Collabsphere56', '_blank')}>
+              <div className="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Twitter className="w-6 h-6 text-purple-400" />
+              </div>
+              <span className="text-purple-400 text-xs font-bold tracking-widest uppercase mb-2 block">Social Network</span>
+              <span className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors flex items-center justify-center gap-1">
+                @Collabsphere56 <ChevronRight className="w-4 h-4" />
+              </span>
+            </LiquidGlassPanel>
           </div>
         </SectionReveal>
       </section>
