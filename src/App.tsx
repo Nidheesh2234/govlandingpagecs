@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Terminal, Shield, Cpu, Network, TrendingUp, ChevronRight, Lock, CheckCircle2, Zap, Activity, Database, Server, Globe2, Phone, Mail, Twitter } from 'lucide-react';
+import { Terminal, Shield, Cpu, Network, TrendingUp, ChevronRight, Lock, CheckCircle2, Zap, Activity, Database, Server, Globe2, Phone, Mail } from 'lucide-react';
 
 const LiquidGlassPanel = ({ children, className = '', glow = 'cyan' }: { children: React.ReactNode, className?: string, glow?: 'cyan' | 'blue' | 'indigo' | 'purple' }) => {
   const glowColors = {
@@ -399,7 +399,9 @@ export default function App() {
 
             <LiquidGlassPanel glow="purple" className="p-8 flex flex-col items-center text-center group cursor-pointer" onClick={() => window.open('https://x.com/Collabsphere56', '_blank')}>
               <div className="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Twitter className="w-6 h-6 text-purple-400" />
+                <svg className="w-6 h-6 text-purple-400 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.005 4.005H5.059z" />
+                </svg>
               </div>
               <span className="text-purple-400 text-xs font-bold tracking-widest uppercase mb-2 block">Social Network</span>
               <span className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors flex items-center justify-center gap-1">
